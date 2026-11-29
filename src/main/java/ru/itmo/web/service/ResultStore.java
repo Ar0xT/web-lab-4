@@ -1,4 +1,4 @@
-package service;
+package ru.itmo.web.service;
 
 import org.springframework.stereotype.Component;
 import ru.itmo.web.model.Result;
