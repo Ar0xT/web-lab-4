@@ -16,6 +16,7 @@ public class PointService {
     public PointService(AreaChecker areaChecker, ResultStore resultStore) {
         this.areaChecker = areaChecker;
         this.resultStore = resultStore;
+        System.out.println("Creating point service");
     }
 
     public Result check(double x, double y, double r) {

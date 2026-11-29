@@ -39,7 +39,7 @@ public class Result {
 
     @Override
     public String toString() {
-        return "PointService{" +
+        return "Result{" +
                 "x=" + x +
                 ", y=" + y +
                 ", r=" + r +

@@ -1,5 +1,6 @@
 package ru.itmo.web.service;
 
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import ru.itmo.web.model.Result;
 
@@ -12,6 +13,9 @@ public class ResultStore {
     private final List<Result> results = new CopyOnWriteArrayList<>();
     private volatile LocalDateTime lastCleared;
 
+    public ResultStore() {
+        System.out.println("Creating resultSture");
+    }
     public void add(Result result) {
         if (result != null) {
             results.add(result);
