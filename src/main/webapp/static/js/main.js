@@ -20,30 +20,32 @@ pointForm.addEventListener("submit", (event) => {
         errorX.textContent = "Please tick an X coordinate";
         ok = false;
     }
-    const yNumber = parseNumber(yInput);
+    const yNumber = parseNumber(yInput.value);
     if (yNumber == null) {
         errorY.textContent = "Y must be a number"
         ok = false;
     } else if (yNumber <= -3 || yNumber >= 3) {
         errorY.textContent = "Y must be strictly between -3 and 3";
+        ok = false;
     }
 
-    const rNumber = parseNumber(rInput);
+    const rNumber = parseNumber(rInput.value);
     if (rNumber == null) {
-        errorY.textContent = "R must be a number"
+        errorR.textContent = "R must be a number"
         ok = false;
-    } else if (yNumber <= 2 || yNumber >= 5) {
-        errorY.textContent = "R must be strictly between 2 and 5";
+    } else if (rNumber <= 2 || rNumber >= 5) {
+        errorR.textContent = "R must be strictly between 2 and 5";
+        ok = false;
     }
-    if (!ok) event.preventDefault();
-    yInput.value = rNumber;
+    if (!ok) {
+        event.preventDefault();
+        return;
+    }
+    yInput.value = yNumber;
     rInput.value = rNumber;
 })
 
 function parseNumber(text) {
-    if (typeof text !== "string") {
-        return null;
-    }
     text = text.trim().replace(",", ".");
     if (!/^-?\d+(\.\d+)?$/.test(text)) {
         return null;
