@@ -23,8 +23,8 @@ public class PointController {
         this.resultStore = resultStore;
     }
 
-    @ResponseBody
-    @GetMapping(value = "/check", produces = "text/plain;charset=UTF-8")
+
+    @GetMapping(value = "/check")
     public String check(@RequestParam List<Double> x, @RequestParam double y, @RequestParam double r) {
         List<String> lines = new ArrayList<>();
         for (double xCoord: x) {
@@ -33,8 +33,7 @@ public class PointController {
         return String.join("\n", lines);
     }
 
-    @GetMapping(value = "/results", produces = "text/plain;charset=UTF-8")
-    @ResponseBody
+    @GetMapping(value = "/results")
     public String getResults() {
         StringBuilder sb = new StringBuilder();
         for (Result result: resultStore.getAll()) {
@@ -43,8 +42,7 @@ public class PointController {
         return sb.toString();
     }
 
-    @GetMapping(value = "/stats", produces = "text/plain;charset=UTF-8")
-    @ResponseBody
+    @GetMapping(value = "/stats")
     public String getStats() {
         List<Result> results = resultStore.getAll();
         int total = results.size();
