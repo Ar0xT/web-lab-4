@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head lang="en" xmlns:th="http://www.thymeleaf.org">
+  <meta charset="UTF-8">
+  <title>Web Programming Lab4</title>
+  <link rel="stylesheet" th:href="@{/static/css/styles.css}">
+  <script th:src="@{static/js/stats.html}" defer></script>
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header}"></header>
+  <div>
+    <p>Total points: <span th:text="${total}">0</span></p>
+    <p>Hits: <span th:text="${hits}">0</span></p>
+    <p>Misses: <span th:text="${misses}">0</span></p>
+    <p>Last Cleared:
+      <span th:if="${lastCleared == null}">never</span>
+      <span th:unless="${lastCleared == null}"
+            th:text="${#temporals.format(lastCleared, 'dd.MM.yyyy HH:mm:ss')}">date</span>
+    </p>
+    <input type="button" name="clear" value="Clear">
+  </div>
+  <div class="modal" id="assure" hidden>
+    <input type="button" name="cancel" value="Cancel">
+    <form method="post" th:action="@{/clear}">
+      <input type="submit" value="delete">
+    </form>
+  </div>
+</body>
+</html>
