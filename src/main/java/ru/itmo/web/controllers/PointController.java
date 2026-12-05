@@ -49,11 +49,11 @@ public class PointController {
         List<Result> results = resultStore.getAll();
         int total = results.size();
         int hits = 0;
-        int misses = total - hits;
         LocalDateTime lastCleared = resultStore.getLastCleared();
         for (Result result: results) {
             if (result.isHit()) ++hits;
         }
+        int misses = total - hits;
         return  "total=" + total + " " +
                 "hits=" + hits + " " +
                 "misses=" + misses + " " +

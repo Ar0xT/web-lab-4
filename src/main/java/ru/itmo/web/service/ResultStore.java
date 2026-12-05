@@ -1,6 +1,5 @@
 package ru.itmo.web.service;
 
-import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import ru.itmo.web.model.Result;
 

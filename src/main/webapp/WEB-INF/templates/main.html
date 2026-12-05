@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head lang="en" xmlns:th="http://www.thymeleaf.org">
+  <meta charset="UTF-8">
+  <title>Web Programming Lab4</title>
+  <link rel="stylesheet" th:href="@{/static/css/styles.css}">
+  <script th:src="@{static/js/main.js}" defer></script>
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header}"></header>
+  <form id="pointForm" method="get" th:action="@{/check}">
+    <fieldset>
+      <legend>X</legend>
+      <label th:each="v : ${xValues}">
+        <input type="checkbox" name="x" th:value="${v}">
+        <span th:text="${v}">0</span>
+      </label>
+      <span class="error" id="errorX"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>Y</legend>
+      <label><input type="text" name="y" id="y"><span>Enter Y</span></label>
+      <span class="error" id="errorY"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>R</legend>
+      <label><input type="text" name="r" id="r"><span>Enter Y</span></label>
+      <span class="error" id="errorR"></span>
+    </fieldset>
+    <button type="submit">Check</button>
+  </form>
+
+  <h2>Results</h2>
+  <p th:if="${results.isEmpty()}">No results yet</p>
+
+  <table th:unless="${results.isEmpty()}">
+    <thead>
+      <tr><th>X</th><th>Y</th><th>R</th><th>Hit</th><th>Time</th></tr>
+    </thead>
+    <tr th:each="res: ${results}">
+      <td th:text="${res.x}">0</td>
+      <td th:text="${res.y}">0</td>
+      <td th:text="${res.r}">0</td>
+      <td th:text="${res.hit} ? 'yes': 'no'">?</td>
+      <td th:text="${#temporals.format(res.checkedAt, 'HH::mm:ss')}">0</td>
+    </tr>
+  </table>
+  <a th:href="@{/stats}">Statistics</a>
+</body>
+</html>
