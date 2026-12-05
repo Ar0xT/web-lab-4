@@ -58,18 +58,25 @@ public class PointController {
     }
 
     @GetMapping(value = "/stats")
-    public String stats() {
+    public String stats(Model model) {
         List<Result> results = resultStore.getAll();
         int total = results.size();
         int hits = 0;
-        LocalDateTime lastCleared = resultStore.getLastCleared();
         for (Result result: results) {
-            if (result.isHit()) ++hits;
+            if (result.isHit()) hits++;
         }
         int misses = total - hits;
-        return  "total=" + total + " " +
-                "hits=" + hits + " " +
-                "misses=" + misses + " " +
-                "lastCleared=" + (lastCleared == null ? "never" : lastCleared.toString());
+        LocalDateTime lastCleared = resultStore.getLastCleared();
+        model.addAttribute("total", total);
+        model.addAttribute("hits", hits);
+        model.addAttribute("misses", misses);
+        model.addAttribute("total", lastCleared);
+        return "stats";
+    }
+
+    @GetMapping(value = "/clear")
+    public String clear() {
+        resultStore.clear();
+        return "redirect:/stats";
     }
 }
