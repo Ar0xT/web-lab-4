@@ -1,47 +1,52 @@
 <!DOCTYPE html>
-<html>
-<head lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
   <meta charset="UTF-8">
-  <title>Web Programming Lab4</title>
-  <link rel="stylesheet" th:href="@{/static/css/styles.css}">
-  <script th:src="@{static/js/stats.js}" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistics | Lab 4</title>
+  <link rel="stylesheet" th:href="@{/static/css/style.css}">
+  <script type="module" th:src="@{/static/js/stats.js}"></script>
 </head>
 <body>
-  <header th:replace="~{fragments/header :: header}"></header>
-  <div>
-    <p>Total points: <span th:text="${total}">0</span></p>
-    <p>Hits: <span th:text="${hits}">0</span></p>
-    <p>Misses: <span th:text="${misses}">0</span></p>
-    <p>Last Cleared:
-      <span th:if="${lastCleared == null}" th:text="never"></span>
-      <span th:unless="${lastCleared == null}"
-            th:text="${#temporals.format(lastCleared, 'dd.MM.yyyy HH:mm:ss')}"></span>
-    </p>
-    <input type="button" name="clear" value="Clear" id="clear">
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="page">
+  <h1>Statistics</h1>
+
+  <section class="card">
+    <dl class="stats">
+      <div class="stat">
+        <dt>Total points</dt>
+        <dd th:text="${total}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Hits</dt>
+        <dd th:text="${hits}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Misses</dt>
+        <dd th:text="${misses}">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Last cleared</dt>
+        <dd class="date" th:if="${lastCleared == null}">never</dd>
+        <dd class="date" th:unless="${lastCleared == null}"
+            th:text="${#temporals.format(lastCleared, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</dd>
+      </div>
+    </dl>
+    <button type="button" id="clear" class="button danger">Clear all points</button>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <h2>Delete all points?</h2>
+    <p>This removes every checked point for every user. It can't be undone.</p>
+    <form class="modal-actions" method="post" th:action="@{/clear}">
+      <button type="button" id="cancel" class="button">Cancel</button>
+      <button type="submit" class="button danger">Delete</button>
+    </form>
   </div>
-  <div id="modal" hidden>
-    <div class="box">
-      <p>Are you sure you want to delete all points?</p>
-      <input type="button" name="cancel" value="cancel" id="cancel">
-      <form method="post" th:action="@{/clear}">
-        <input type="submit" value="delete">
-      </form>
-    </div>
-  </div>
-<script>
-  const modal = document.getElementById("modal");
-  const clearButton = document.getElementById("clear");
-  const cancelButton = document.getElementById("cancel");
-  clearButton.addEventListener("click", () => {modal.hidden = false});
-  cancelButton.addEventListener("click", () => {modal.hidden = true});
-  document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") modal.hidden = true;
-  });
-  modal.addEventListener("click", (event) => {
-  if (event.target === modal) {
-  modal.hidden = true;
-  }
-  });
-</script>
+</div>
 </body>
 </html>
