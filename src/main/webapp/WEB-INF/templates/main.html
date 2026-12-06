@@ -1,52 +1,92 @@
 <!DOCTYPE html>
-<html>
-<head lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
   <meta charset="UTF-8">
-  <title>Web Programming Lab4</title>
-  <link rel="stylesheet" th:href="@{/static/css/styles.css}">
-  <script th:src="@{static/js/main.js}" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point check | Lab 4</title>
+  <link rel="stylesheet" th:href="@{/static/css/style.css}">
+  <script type="module" th:src="@{/static/js/main.js}"></script>
 </head>
 <body>
-  <header th:replace="~{fragments/header :: header}"></header>
-  <form id="pointForm" method="get" th:action="@{/check}">
-    <fieldset>
-      <legend>X</legend>
-      <label th:each="v : ${xValues}">
-        <input type="checkbox" name="x" th:value="${v}">
-        <span th:text="${v}">0</span>
-      </label>
-      <span class="error" id="errorX"></span>
-    </fieldset>
+<header th:replace="~{fragments/header :: header}"></header>
 
-    <fieldset>
-      <legend>Y</legend>
-      <label><input type="text" name="y" id="y"><span>Enter Y</span></label>
-      <span class="error" id="errorY"></span>
-    </fieldset>
+<main class="page">
+  <h1>Point check</h1>
 
-    <fieldset>
-      <legend>R</legend>
-      <label><input type="text" name="r" id="r"><span>Enter R</span></label>
-      <span class="error" id="errorR"></span>
-    </fieldset>
-    <button type="submit">Check</button>
-  </form>
+  <div class="layout">
+    <section class="card graph-card">
+      <h2>Area</h2>
+      <canvas id="graph" class="graph" width="420" height="420"
+              th:data-click-url="@{/click}"></canvas>
+      <p id="graphMessage" class="graph-message"></p>
+      <ul class="legend">
+        <li class="legend-hit">hit</li>
+        <li class="legend-miss">miss</li>
+        <li class="legend-other">checked with another R</li>
+      </ul>
+    </section>
 
-  <h2>Results</h2>
-  <p th:if="${results.isEmpty()}">No results yet</p>
+    <section class="card form-card">
+      <h2>Check a point</h2>
+      <form id="pointForm" method="get" th:action="@{/check}" novalidate>
+        <fieldset class="field">
+          <legend class="field-title">X</legend>
+          <div class="x-options">
+            <label class="x-option" th:each="v : ${xValues}">
+              <input type="checkbox" name="x" th:value="${v}">
+              <span th:text="${v}">0</span>
+            </label>
+          </div>
+          <p id="errorX" class="error"></p>
+        </fieldset>
 
-  <table th:unless="${results.isEmpty()}">
-    <thead>
-      <tr><th>X</th><th>Y</th><th>R</th><th>Hit</th><th>Time</th></tr>
-    </thead>
-    <tr th:each="res: ${results}">
-      <td th:text="${res.x}">0</td>
-      <td th:text="${res.y}">0</td>
-      <td th:text="${res.r}">0</td>
-      <td th:text="${res.hit} ? 'yes': 'no'">?</td>
-      <td th:text="${#temporals.format(res.checkedAt, 'HH::mm:ss')}">0</td>
-    </tr>
-  </table>
-  <a th:href="@{/stats}">Statistics</a>
+        <div class="field">
+          <label class="field-title" for="y">Y <span class="hint">between -3 and 3</span></label>
+          <input id="y" name="y" type="text" class="text-input"
+                 autocomplete="off" spellcheck="false">
+          <p id="errorY" class="error"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-title" for="r">R <span class="hint">between 2 and 5</span></label>
+          <input id="r" name="r" type="text" class="text-input" inputmode="decimal"
+                 autocomplete="off" spellcheck="false"
+                 th:value="${r}">
+          <p id="errorR" class="error"></p>
+        </div>
+
+        <button type="submit" class="button primary">Check</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Results</h2>
+    <p class="empty" th:if="${results.isEmpty()}">No points checked yet.</p>
+    <div class="table-wrap" th:unless="${results.isEmpty()}">
+      <table id="results" class="results-table">
+        <thead>
+        <tr>
+          <th scope="col">X</th>
+          <th scope="col">Y</th>
+          <th scope="col">R</th>
+          <th scope="col">Result</th>
+          <th scope="col">Checked at</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="res : ${results}"
+            th:data-x="${res.x}" th:data-y="${res.y}" th:data-r="${res.r}" th:data-hit="${res.hit}">
+          <td th:text="${res.x}">0</td>
+          <td th:text="${res.y}">0</td>
+          <td th:text="${res.r}">0</td>
+          <td class="result" th:text="${res.hit} ? 'hit' : 'miss'">hit</td>
+          <td th:text="${#temporals.format(res.checkedAt, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
 </body>
 </html>
