@@ -2,7 +2,6 @@ const modal = document.getElementById("modal");
 const openButton = document.getElementById("clear");
 const cancelButton = document.getElementById("cancel");
 
-
 const background = Array.from(document.body.children).filter((element) => element !== modal);
 
 function openModal() {
@@ -33,11 +32,12 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+
 modal.addEventListener("mousedown", (event) => {
     if (event.target === modal) {
+        event.preventDefault();
         closeModal();
     }
 });
 
-// the Back button can bring the page back with the window still open
 window.addEventListener("pageshow", closeModal);
