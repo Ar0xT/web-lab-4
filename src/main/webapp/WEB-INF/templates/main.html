@@ -76,10 +76,10 @@
         </thead>
         <tbody>
         <tr th:each="res : ${results}"
-            th:data-x="${res.x}" th:data-y="${res.y}" th:data-r="${res.r}" th:data-hit="${res.hit}">
-          <td th:text="${res.x}">0</td>
-          <td th:text="${res.y}">0</td>
-          <td th:text="${res.r}">0</td>
+            th:data-x="${res.xText}" th:data-y="${res.yText}" th:data-r="${res.rText}" th:data-hit="${res.hit}">
+          <td th:text="${res.xText}">0</td>
+          <td th:text="${res.yText}">0</td>
+          <td th:text="${res.rText}">0</td>
           <td class="result" th:text="${res.hit} ? 'hit' : 'miss'">hit</td>
           <td th:text="${#temporals.format(res.checkedAt, 'dd.MM.yyyy HH:mm:ss')}">01.01.2026 00:00:00</td>
         </tr>
