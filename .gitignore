@@ -1,7 +1,8 @@
 target/
 .idea
 *.iml
-wildfly*
+wildfly
 wildfly-*
 .env.*
 .env
+wildfly_*
