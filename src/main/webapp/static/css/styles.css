@@ -1,13 +1,350 @@
+/* Styles for both pages */
+
+:root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6470;
+    --border: #d6dce3;
+    --accent: #2f5bd3;
+    --danger: #c0392b;
+    --hit: #1f7a45;
+    --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1 {
+    margin: 0 0 24px;
+    font-size: 1.75rem;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.who {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    color: var(--muted);
+}
+
+.who-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.site-nav {
+    display: flex;
+    gap: 16px;
+}
+
+.site-nav a {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Page and cards */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+.layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-card {
+    flex: 1 1 300px;
+}
+
+/* Graph. No padding on the canvas itself, because main.js reads clicks with
+   offsetX and offsetY, which count from the padding edge, so padding would shift every click. */
+
+.graph {
+    display: block;
+    cursor: crosshair;
+}
+
+.graph-message {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+/* the dots use the same colors main.js draws the points with */
+.legend li::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 50%;
+}
+
+.legend-hit::before {
+    background: var(--hit);
+}
+
+.legend-miss::before {
+    background: var(--danger);
+}
+
+.legend-other::before {
+    background: var(--muted);
+    opacity: 0.3;
+}
+
+/* Form */
+
+.field {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+}
+
+.field-title {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.hint {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.x-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.x-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.x-option:has(input:checked) {
+    border-color: var(--accent);
+}
+
+.text-input {
+    width: 16rem;
+    padding: 8px 12px;
+    font: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.text-input.invalid {
+    border-color: var(--danger);
+}
+
+/* An empty message still takes one line, so the form does not jump when it appears. */
+.error {
+    min-height: 1.4em;
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: var(--danger);
+}
+
+/* Buttons */
+
+.button {
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.button:hover {
+    filter: brightness(0.92);
+}
+
+.button.primary {
+    color: #ffffff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.button.danger {
+    color: #ffffff;
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Results table */
+
+.empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.results-table th {
+    background: var(--bg);
+}
+
+.result {
+    font-weight: 600;
+}
+
+tr[data-hit="true"] .result {
+    color: var(--hit);
+}
+
+tr[data-hit="false"] .result {
+    color: var(--danger);
+}
+
+/* Statistics page */
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.stat {
+    flex: 1;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.stat dd {
+    margin: 4px 0 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.stat dd.date {
+    font-size: 1rem;
+}
+
+/* Confirmation window. The outer div is the dark backdrop over the whole page,
+   the box inside it is the window. */
+
 .modal {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    background: rgba(15, 20, 25, 0.55);
 }
 
+/* display flex above would beat the hidden attribute, so hidden needs its own rule */
 .modal[hidden] {
     display: none;
+}
+
+.modal-box {
+    width: 26rem;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-box p {
+    margin: 0 0 20px;
+    color: var(--muted);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* the page behind an open window does not scroll */
+body:has(.modal:not([hidden])) {
+    overflow: hidden;
 }
