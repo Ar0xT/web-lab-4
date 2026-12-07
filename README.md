@@ -7,6 +7,14 @@ Tserendorj Ariunbat, group P3213.
 
 A web app that checks whether a point lies inside an area on the plane. Points come from a form or a click on the graph, and the results are shared by all users.
 
+## Screenshots
+
+![Main page](docs/screenshots/main.png)
+
+| Statistics | Validation |
+| --- | --- |
+| ![Statistics](docs/screenshots/stats-dialog.png) | ![Validation](docs/screenshots/validation.png) |
+
 ## Features
 
 - Point check page with a canvas graph, a form and a results table
