@@ -3,14 +3,7 @@
 ITMO Web Programming, Lab 4, variant 6769.
 Tserendorj Ariunbat, group P3213.
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![Spring](https://img.shields.io/badge/Spring_MVC-6.2-6DB33F?logo=spring&logoColor=white)
-![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.1-005F0F?logo=thymeleaf&logoColor=white)
-![WildFly](https://img.shields.io/badge/WildFly-42-1F5C99?logo=redhat&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-war-C71A36?logo=apachemaven&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![Java](docs/badges/java.svg) ![Spring MVC](docs/badges/spring.svg) ![Thymeleaf](docs/badges/thymeleaf.svg) ![WildFly](docs/badges/wildfly.svg) ![Maven](docs/badges/maven.svg) ![JavaScript](docs/badges/javascript.svg) ![HTML](docs/badges/html.svg) ![CSS](docs/badges/css.svg)
 
 A web app that checks whether a point lies inside an area on the plane. Points come from a form or a click on the graph, and the results are shared by all users.
 
